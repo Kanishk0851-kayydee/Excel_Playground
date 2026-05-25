@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Playground</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Fallback styling for layout structural elements */
+        body { font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center shadow-xs">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">📊</span>
+            <h1 class="text-xl font-bold text-emerald-600 tracking-tight">Excel Playground</h1>
+        </div>
+        <div class="bg-slate-100 p-1 rounded-lg flex gap-1 text-sm font-medium">
+            <button id="winBtn" onclick="setOS('windows')" class="px-3 py-1.5 rounded-md bg-white text-emerald-700 shadow-xs transition-all">Windows</button>
+            <button id="macBtn" onclick="setOS('mac')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all">Mac</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <section class="lg:col-span-1 space-y-4">
+            <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+                📂 Essential Functions
+            </h2>
+            
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-300 transition-all cursor-pointer" onclick="loadSandbox('VLOOKUP')">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="bg-emerald-50 text-emerald-700 font-mono text-xs px-2.5 py-1 rounded-md font-bold">Lookup & Connect</span>
+                    <span id="vlookupShortcut" class="text-xs text-slate-400 font-medium">Shortcut: Ctrl + F</span>
+                </div>
+                <h3 class="font-mono font-bold text-slate-900 text-base">=VLOOKUP()</h3>
+                <p class="text-sm text-slate-500 mt-1">Searches for a specific value in a column and returns a matching value from another column.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-300 transition-all cursor-pointer" onclick="loadSandbox('SUMIFS')">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="bg-blue-50 text-blue-700 font-mono text-xs px-2.5 py-1 rounded-md font-bold">Analyze & Summarize</span>
+                    <span id="sumifsShortcut" class="text-xs text-slate-400 font-medium">Shortcut: Alt + =</span>
+                </div>
+                <h3 class="font-mono font-bold text-slate-900 text-base">=SUMIFS()</h3>
+                <p class="text-sm text-slate-500 mt-1">Adds up numbers in a range that meet multiple custom conditions or criteria.</p>
+            </div>
+        </section>
+
+        <section class="lg:col-span-2 space-y-4">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="bg-slate-900 text-white p-4 flex justify-between items-center">
+                    <h2 id="sandboxTitle" class="font-mono font-bold text-emerald-400 text-lg">💡 Interactive Sandbox: Select a function</h2>
+                    <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded-md font-mono">live_preview.xlsx</span>
+                </div>
+                
+                <div class="p-6 bg-slate-100 min-h-[300px] flex flex-col justify-between">
+                    <div class="bg-white border border-slate-300 rounded shadow-xs overflow-x-auto">
+                        <table class="w-full text-left font-mono text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500 border-b border-slate-300">
+                                    <th class="p-2 border-r border-slate-300 text-center bg-slate-200 w-10"></th>
+                                    <th class="p-2 border-r border-slate-300 w-24">A</th>
+                                    <th class="p-2 border-r border-slate-300 w-32">B</th>
+                                    <th class="p-2 w-24">C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-200">
+                                    <td class="p-2 bg-slate-100 text-center text-slate-400 border-r border-slate-300">1</td>
+                                    <td class="p-2 border-r border-slate-200 font-bold bg-slate-50">Emp ID</td>
+                                    <td class="p-2 border-r border-slate-200 font-bold bg-slate-50">Name</td>
+                                    <td class="p-2 font-bold bg-slate-50">Sales</td>
+                                </tr>
+                                <tr class="border-b border-slate-200">
+                                    <td class="p-2 bg-slate-100 text-center text-slate-400 border-r border-slate-300">2</td>
+                                    <td class="p-2 border-r border-slate-200">101</td>
+                                    <td class="p-2 border-r border-slate-200">Kanishk</td>
+                                    <td class="p-2 text-emerald-600 font-bold">$1,200</td>
+                                </tr>
+                                <tr class="border-b border-slate-200">
+                                    <td class="p-2 bg-slate-100 text-center text-slate-400 border-r border-slate-300">3</td>
+                                    <td class="p-2 border-r border-slate-200">102</td>
+                                    <td class="p-2 border-r border-slate-200">Umesh</td>
+                                    <td class="p-2 text-emerald-600 font-bold">$950</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">Type Formula Here:</label>
+                        <div class="flex gap-2">
+                            <span class="bg-slate-200 border border-slate-300 px-3 py-2 rounded-lg font-mono font-bold flex items-center text-slate-600">fx</span>
+                            <input type="text" id="formulaInput" placeholder="e.g., =VLOOKUP(101, A2:C3, 2, FALSE)" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 font-mono text-sm focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                            <button onclick="runFormula()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-lg transition-all text-sm shadow-xs">Run</button>
+                        </div>
+                        <div id="formulaFeedback" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Simple client state tracking
+        let activeOS = 'windows';
+        let activeFunction = '';
+
+        function setOS(os) {
+            activeOS = os;
+            const winBtn = document.getElementById('winBtn');
+            const macBtn = document.getElementById('macBtn');
+            const vlookupKey = document.getElementById('vlookupShortcut');
+            
+            if(os === 'windows') {
+                winBtn.className = "px-3 py-1.5 rounded-md bg-white text-emerald-700 shadow-xs transition-all";
+                macBtn.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all";
+                vlookupKey.innerText = "Shortcut: Ctrl + F";
+            } else {
+                macBtn.className = "px-3 py-1.5 rounded-md bg-white text-emerald-700 shadow-xs transition-all";
+                winBtn.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all";
+                vlookupKey.innerText = "Shortcut: ⌘ + F";
+            }
+        }
+
+        function loadSandbox(funcName) {
+            activeFunction = funcName;
+            document.getElementById('sandboxTitle').innerText = `💡 Interactive Sandbox: Testing =${funcName}()`;
+            const input = document.getElementById('formulaInput');
+            const feedback = document.getElementById('formulaFeedback');
+            
+            feedback.classList.add('hidden');
+            if(funcName === 'VLOOKUP') {
+                input.value = "=VLOOKUP(101, A2:C3, 2, FALSE)";
+            } else if (funcName === 'SUMIFS') {
+                input.value = "=SUMIFS(C2:C3, B2:B3, \"Kanishk\")";
+            }
+        }
+
+        function runFormula() {
+            const val = document.getElementById('formulaInput').value.trim().replace(/\s+/g, '');
+            const feedback = document.getElementById('formulaFeedback');
+            feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
+
+            if(!val) {
+                feedback.className = "mt-3 p-3 rounded-lg text-sm font-medium bg-red-50 text-red-700";
+                feedback.innerText = "⚠️ Please input a formula syntax to evaluate.";
+                return;
+            }
+
+            // Simple parser rule evaluations for user concept execution
+            if(activeFunction === 'VLOOKUP' && val === "=VLOOKUP(101,A2:C3,2,FALSE)") {
+                feedback.className = "mt-3 p-3 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700";
+                feedback.innerText = "✅ Success! Evaluated Output: \"Kanishk\"";
+            } else if (activeFunction === 'SUMIFS' && val === "=SUMIFS(C2:C3,B2:B3,\"Kanishk\")") {
+                feedback.className = "mt-3 p-3 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700";
+                feedback.innerText = "✅ Success! Evaluated Output: 1200";
+            } else {
+                feedback.className = "mt-3 p-3 rounded-lg text-sm font-medium bg-red-50 text-red-700";
+                feedback.innerText = "❌ Formula Parse Error or Incorrect Reference range configuration. Check your syntax parameters and try again!";
+            }
+        }
+    </script>
+</body>
+</html>
